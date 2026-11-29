@@ -1,0 +1,17 @@
+# Local evidence and working files
+.scratch/
+private/
+raw/
+captures/
+.env
+.env.*
+*.log
+*.pcap
+*.pcapng
+trace.csv
+trips.csv
+trace-prefix.csv
+through-*.csv
+metadata.json
+__pycache__/
+*.py[cod]

@@ -1,0 +1,139 @@
+{
+  "requests_first_100": {
+    "confirmed_arrival": 84,
+    "circuit_timeout": 10,
+    "explicit_refusal": 1,
+    "superseded": 4,
+    "ended_by_resident": 1
+  },
+  "requests_full_series": {
+    "confirmed_arrival": 102,
+    "circuit_timeout": 11,
+    "explicit_refusal": 1,
+    "superseded": 4,
+    "ended_by_resident": 1
+  },
+  "confirmed_handoffs": {
+    "handoffs": 102,
+    "handoffs_with_features_http_503": 0,
+    "timings_ms": {
+      "first_destination_udp": {
+        "observations": 102,
+        "minimum": 182,
+        "median": 208.0,
+        "maximum": 344
+      },
+      "movement_acknowledgement": {
+        "observations": 102,
+        "minimum": 363,
+        "median": 409.5,
+        "maximum": 598
+      },
+      "region_handshake": {
+        "observations": 102,
+        "minimum": 361,
+        "median": 407.0,
+        "maximum": 598
+      },
+      "arrival_confirmation": {
+        "observations": 102,
+        "minimum": 363,
+        "median": 409.5,
+        "maximum": 598
+      },
+      "seed_result": {
+        "observations": 102,
+        "minimum": 698,
+        "median": 797.5,
+        "maximum": 3159
+      },
+      "first_features_http_503": {
+        "observations": 0
+      },
+      "progress_screen_closed": {
+        "observations": 102,
+        "minimum": 1533,
+        "median": 1691.0,
+        "maximum": 2806
+      }
+    }
+  },
+  "unconfirmed_handoffs_without_destination_udp": {
+    "handoffs": 11,
+    "handoffs_with_features_http_503": 11,
+    "timings_ms": {
+      "first_destination_udp": {
+        "observations": 0
+      },
+      "movement_acknowledgement": {
+        "observations": 0
+      },
+      "region_handshake": {
+        "observations": 0
+      },
+      "arrival_confirmation": {
+        "observations": 0
+      },
+      "seed_result": {
+        "observations": 11,
+        "minimum": 765,
+        "median": 861,
+        "maximum": 1039
+      },
+      "first_features_http_503": {
+        "observations": 11,
+        "minimum": 973,
+        "median": 1289,
+        "maximum": 1623
+      },
+      "progress_screen_closed": {
+        "observations": 11,
+        "minimum": 62541,
+        "median": 62895,
+        "maximum": 63220
+      }
+    }
+  },
+  "unconfirmed_handoffs_with_destination_udp": {
+    "handoffs": 1,
+    "handoffs_with_features_http_503": 1,
+    "timings_ms": {
+      "first_destination_udp": {
+        "observations": 1,
+        "minimum": 211,
+        "median": 211,
+        "maximum": 211
+      },
+      "movement_acknowledgement": {
+        "observations": 1,
+        "minimum": 411,
+        "median": 411,
+        "maximum": 411
+      },
+      "region_handshake": {
+        "observations": 0
+      },
+      "arrival_confirmation": {
+        "observations": 0
+      },
+      "seed_result": {
+        "observations": 1,
+        "minimum": 978,
+        "median": 978,
+        "maximum": 978
+      },
+      "first_features_http_503": {
+        "observations": 1,
+        "minimum": 1597,
+        "median": 1597,
+        "maximum": 1597
+      },
+      "progress_screen_closed": {
+        "observations": 1,
+        "minimum": 62810,
+        "median": 62810,
+        "maximum": 62810
+      }
+    }
+  }
+}
