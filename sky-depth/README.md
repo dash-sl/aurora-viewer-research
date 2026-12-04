@@ -1,6 +1,6 @@
 # Skipping sky hidden by opaque geometry
 
-**4 December 2026** · Intel UHD 770 and NVIDIA GeForce RTX 4070 Ti · Linux, Vulkan release build · Live grid test and three offline views.
+**4 December 2026** · Intel UHD 770 and NVIDIA GeForce RTX 4070 Ti · Linux, Vulkan release build · Live grid test, three offline timing views and a separate ray-traced shadow check.
 
 Aurora draws the main sky across the screen even when the depth prepass has already identified pixels covered by opaque geometry. Testing the sky against the existing depth buffer lets the GPU skip shading those pixels. Openings, cutouts and transparent materials can still show the sky behind them.
 
@@ -98,10 +98,24 @@ The first column shows the ordinary offline view. The next two show pixels affec
 
 With ordinary rendering restored, all twelve configurations preserved the direct opening, the sampled mirror patch and the sky-facing panel edges. Across the panel band the largest repeatable difference was **4/255** in any color channel, below the **8/255** threshold used for review.
 
+## Ray-traced shadows on Deluxe (RT)
+
+The RTX 4070 Ti preserved both sun and local-light shadows in a separate offline comparison of upstream `165069967` and the isolated sky-depth change `b2be6f7dd`. GPU logs confirmed that both builds traced sun shadows, local-light shadows and indirect light.
+
+We identified shadowed pixels by setting sun-shadow intensity to zero or switching off traced shadows from the 64 local lamps. The table compares those pixels with normal lighting restored. Brightness is measured on a 0–255 scale.
+
+| Shadow tested | Pixels compared | Median brightening with shadows suppressed | 95th-percentile difference with sky depth enabled |
+| --- | ---: | ---: | ---: |
+| Sun shadow beneath a pergola | 7,820 | 38.56 | 0.93 |
+| Lamp shadows between seven walls | 51,249 | 39.80 | 1.00 |
+| Sun shadow in a saved still photo | 8,103 | 35.56 | 0.00 |
+
+Across three captures per build, the live shadow differences were within ordinary frame-to-frame variation. The saved photo used Deluxe’s 32 sampling rounds and showed zero brightness difference at the 95th percentile.
+
 ## Measurement notes
 
-- The offline viewer used one launch per configuration and four timed phases per camera, in original / depth-tested / depth-tested / original order. Only complete one-second intervals after warm-up and before capture were included. The two diagnostic sky-omission frames came after timing.
+- The offline timing study used one launch per configuration and four timed phases per camera, in original / depth-tested / depth-tested / original order. Only complete one-second intervals after warm-up and before capture were included. The two diagnostic sky-omission frames came after timing.
 - The GPU profiler can carry its last completed timestamp forward while waiting for readback. In every room and panel comparison, even the slowest depth-tested one-second sky interval was faster than the fastest baseline interval. Offline p95 was calculated independently from individual frame intervals. Variation here is the observed spread between phases in a session.
 - The proposed production change is confined to the main sky draw. Aurora uses reverse-Z, with zero at the far plane. Where opaque depth is available, the sky passes at samples still at that clear value. Views without prepass depth can keep their existing sky path. The mirror was a visual check of reflected sky.
 - The five stock Intel sessions used the reviewed fixture follow-up `e17c63336`. The NVIDIA sessions and Intel MSAA session used `6305395ca`. Both release builds used the same sky pipeline, camera positions and timed phase sequence. The follow-up changed capture handling and GPU timestamp sample accounting. Each speedup compares depth off and on within a single build.
-- The measurements used upstream revision `99c141cb1947`. The current upstream renderer still uses an unconditional depth comparison for the main sky. [Measured upstream source](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/99c141cb194740b5c84f0a191703b59a938bb21b/crates/aurora-render/src/renderer.rs) · [Upstream source checked on 4 December](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/165069967107a2c0edbae7f9d31a5ae0ae955eac/crates/aurora-render/src/renderer.rs)
+- The timing measurements used upstream revision `99c141cb1947`. The current upstream renderer still uses an unconditional depth comparison for the main sky. [Measured upstream source](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/99c141cb194740b5c84f0a191703b59a938bb21b/crates/aurora-render/src/renderer.rs) · [Upstream source checked on 4 December](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/165069967107a2c0edbae7f9d31a5ae0ae955eac/crates/aurora-render/src/renderer.rs)
